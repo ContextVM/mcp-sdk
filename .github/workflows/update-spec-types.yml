@@ -66,6 +66,6 @@ jobs:
                     gh pr create \
                       --title "chore: update spec.types.ts from upstream" \
                       --body "$PR_BODY" \
-                      --base main \
+                      --base v1.x \
                       --head update-spec-types
                   fi
