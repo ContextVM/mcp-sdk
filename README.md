@@ -158,3 +158,10 @@ Issues and pull requests are welcome on GitHub at <https://github.com/ContextVM/
 ## License
 
 This project is licensed under the MIT License—see the [LICENSE](LICENSE) file for details.
+
+## Validation limits
+
+`McpServer` accepts a `maxToolInputElements` option: the largest combined number of array elements and object members a single `tools/call` `arguments` payload may contain, checked before schema validation runs. It is off by default, so behavior is unchanged unless you set it; set it above the largest arguments your tools legitimately accept, or to `Infinity` for no limit. The stdio read buffer separately defaults to 10 MiB.
+
+Use Zod 4.6.7 or later for constrained collection validation. Keep Node and Bun patched as well: use at least Node 22.23.4 on 22.x, Node 24.22.1 on 24.x, or Bun 1.4.4. Session IDs in the experimental in-memory task store identify task owners; applications must supply the
+authenticated transport session ID.
